@@ -50,6 +50,16 @@ test('frontmatter: malformed or missing is an error, conformant is clean', () =>
   assert.deepEqual(rules({ name: 'a-skill', description: DESC }, 'a-skill'), [])
 })
 
+test('frontmatter: an unquoted value YAML would reject is an error', () => {
+  const rules = (body) => checkFrontmatter(parseFrontmatter(body), 'a-skill', body).map((f) => f.rule)
+  const bad = '---\nname: a-skill\ndescription: Sort each failure into one class: a, b or c.\n---\nbody'
+  assert.ok(rules(bad).includes('frontmatter-yaml-plain-scalar'))
+  const good = '---\nname: a-skill\ndescription: Sort each failure into one class (a, b or c) and fix it.\n---\nbody'
+  assert.ok(!rules(good).includes('frontmatter-yaml-plain-scalar'))
+  const quoted = '---\nname: a-skill\ndescription: "Sort each failure into one class: a, b or c."\n---\nbody'
+  assert.ok(!rules(quoted).includes('frontmatter-yaml-plain-scalar'))
+})
+
 test('parseFrontmatter reads a block and rejects text without one', () => {
   assert.deepEqual(parseFrontmatter('---\nname: x\ndescription: y\n---\nbody'), { name: 'x', description: 'y' })
   assert.equal(parseFrontmatter('no frontmatter here'), null)

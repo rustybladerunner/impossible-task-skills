@@ -1,6 +1,6 @@
 ---
 name: gate-triage
-description: Triage a red gate, CI, or lint suite. Put every failure into one class: instrument defect, not-ours, or real debt. Then fix each failure at the source and do not add a tolerance. Use for "the gate is red" and "CI has been failing for a while". Use for a check suite that fails chronically. Use when a noisy rule hides real findings. Use when you are about to add an ignore, a suppression, or a baseline to make a check pass. Use before you route around a red gate to ship something else.
+description: Triage a red gate, CI, or lint suite. Put every failure into one class (instrument defect, not-ours, or real debt). Then fix each failure at the source and do not add a tolerance. Use for "the gate is red" and "CI has been failing for a while". Use for a check suite that fails chronically. Use when a noisy rule hides real findings. Use when you are about to add an ignore, a suppression, or a baseline to make a check pass. Use before you route around a red gate to ship something else.
 ---
 
 A gate that is never green does not operate as a gate. If "all checks pass" is never true,
