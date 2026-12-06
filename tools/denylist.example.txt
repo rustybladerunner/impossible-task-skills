@@ -1,9 +1,11 @@
 # Private codename denylist -- EXAMPLE. Copy to `denylist.local.txt` (gitignored)
 # and fill in with the names this repo must never publish.
 #
-# The lint loads `tools/denylist.local.txt` automatically when it exists and fails
-# any skill that names a listed term. The real list is NOT committed: publishing
-# "here are the words we are hiding" defeats the point.
+# The lint reads the file named by the PUBLIC_DENYLIST env var, or else
+# `tools/denylist.local.txt` when it exists, and fails any file that names a
+# listed term. With neither, it prints a notice and skips the check. The real
+# list is NOT committed: publishing "here are the words we are hiding" defeats
+# the point.
 #
 # One term per line. Matched case-insensitively on word boundaries. `#` starts a comment.
 #

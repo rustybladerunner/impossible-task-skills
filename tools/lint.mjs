@@ -150,9 +150,17 @@ const RULES = [
   },
 ]
 
-export function loadDenylist() {
-  if (!existsSync(DENYLIST_FILE)) return []
-  return readFileSync(DENYLIST_FILE, 'utf8')
+// WHY: the codename list must never be committed, so it comes from outside the repo.
+// $PUBLIC_DENYLIST wins; the gitignored tools/denylist.local.txt is the fallback.
+// Returns the file to read, or null when no source exists (the check is skipped).
+export function denylistPath(env = process.env, localFile = DENYLIST_FILE) {
+  if (env.PUBLIC_DENYLIST) return env.PUBLIC_DENYLIST
+  return existsSync(localFile) ? localFile : null
+}
+
+export function loadDenylist(path = denylistPath()) {
+  if (!path) return []
+  return readFileSync(path, 'utf8')
     .split(/\r?\n/)
     .map((l) => l.replace(/#.*$/, '').trim())
     .filter(Boolean)
@@ -164,7 +172,7 @@ export function denylistRule(terms) {
   return {
     id: 'private-codename',
     severity: 'error',
-    why: 'Names a project not cleared for public naming (see tools/denylist.local.txt).',
+    why: 'Names a project not cleared for public naming (see PUBLIC_DENYLIST or tools/denylist.local.txt).',
     // NOT \b. `_` is a word character, so \b never fires inside a snake_case
     // identifier -- `project_alpha_sse_conn_exhaustion` sailed straight through
     // a denylist that contained "alpha". These lookarounds treat `_`, `-` and
@@ -224,8 +232,8 @@ export function scanText(text, { rules = RULES, extraRules = [] } = {}) {
           severity: rule.severity,
           why: rule.why,
           line: i + 1,
-          match: m[0].slice(0, 80),
-          text: line.trim().slice(0, 120),
+          match: rule.id === 'private-codename' ? '' : m[0].slice(0, 80),
+          text: rule.id === 'private-codename' ? '' : line.trim().slice(0, 120),
         })
       }
     })
@@ -719,7 +727,10 @@ function main() {
   if (args.includes('--self-test')) return selfTest()
   const asJson = args.includes('--json')
 
-  const deny = denylistRule(loadDenylist())
+  const denyPath = denylistPath()
+  if (!denyPath) console.error('notice: no denylist (set PUBLIC_DENYLIST or create tools/denylist.local.txt); private-codename check skipped')
+  else if (!existsSync(denyPath)) { console.error('PUBLIC_DENYLIST names a file that does not exist'); process.exit(2) }
+  const deny = denylistRule(loadDenylist(denyPath))
   const extraRules = deny ? [deny] : []
 
   if (!existsSync(SKILLS_DIR)) {
