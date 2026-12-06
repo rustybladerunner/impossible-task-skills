@@ -125,7 +125,9 @@ This runs the lint and its self-test. The lint checks skill structure and known
 patterns for vendor names, local paths, private addresses and credentials. Git
 must be available so the repository-wide inventory can be checked. These pattern
 checks do not prove that content or commit history contains no sensitive data.
-Review the exact publish set and any private denylist before publication.
+Review the exact publish set before publication. The lint reads private codenames
+from the file in `PUBLIC_DENYLIST` or from `tools/denylist.local.txt`. It skips
+that check when neither exists.
 
 ## Language
 

@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
-import { scanText, checkFrontmatter, parseFrontmatter, checkManifests, checkEvalResults, checkTriggerSets } from './lint.mjs'
+import { denylistPath, loadDenylist, scanText, checkFrontmatter, parseFrontmatter, checkManifests, checkEvalResults, checkTriggerSets } from './lint.mjs'
 
 const LINT = join(dirname(fileURLToPath(import.meta.url)), 'lint.mjs')
 const DESC = 'Use when a build keeps failing and you need a method for narrowing the cause.'
@@ -72,7 +72,7 @@ const fullTriggerSet = (name) => ({
   queries: [true, true, true, false, false, false].map((should_trigger, i) => ({ query: 'q' + i, should_trigger })),
 })
 
-function runLint(skills, { skipTriggers = false } = {}) {
+function runLint(skills, { skipTriggers = false, env = {} } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'skills-lint-e2e-'))
   try {
     // lint.mjs fails closed when it cannot list the repo's files, so the
@@ -93,7 +93,7 @@ function runLint(skills, { skipTriggers = false } = {}) {
         writeFileSync(join(dir, 'evals', name, 'triggers.json'), JSON.stringify(fullTriggerSet(name)))
       }
     }
-    return spawnSync(process.execPath, [join(dir, 'tools', 'lint.mjs')], { cwd: dir, encoding: 'utf8' })
+    return spawnSync(process.execPath, [join(dir, 'tools', 'lint.mjs')], { cwd: dir, encoding: 'utf8', env: { ...process.env, PUBLIC_DENYLIST: '', ...env } })
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }
@@ -176,4 +176,51 @@ test('checkEvalResults requires dated result names and per-query records', () =>
   assert.match(resultCheck(['s-reps3.json'], resultFor('a'), triggerSet('a'), '')[0], /YYYY-MM-DD/)
   assert.match(resultCheck(['2026-10-07-s-reps3.json'], {}, triggerSet('a'), '')[0], /per-query/)
   assert.match(resultCheck(['2026-10-07-s-reps3.json'], resultFor('a'), null, '')[0], /triggers\.json/)
+})
+
+// Why: the private-codename list lives outside the repo, so the loader must find it there.
+test('denylistPath prefers PUBLIC_DENYLIST, then the local file, else null', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'deny-'))
+  try {
+    const local = join(dir, 'local.txt')
+    assert.equal(denylistPath({}, local), null)
+    writeFileSync(local, 'x\n')
+    assert.equal(denylistPath({}, local), local)
+    assert.equal(denylistPath({ PUBLIC_DENYLIST: '/elsewhere.txt' }, local), '/elsewhere.txt')
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('loadDenylist reads terms, ignores comments and blanks', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'deny-'))
+  try {
+    const f = join(dir, 'list.txt')
+    writeFileSync(f, '# note\nzz-fake-codename  # trailing\n\n')
+    assert.deepEqual(loadDenylist(f), ['zz-fake-codename'])
+    assert.equal(loadDenylist(null).length, 0)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('CLI via PUBLIC_DENYLIST fails a banned term (file and line, not the term) and passes without it', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'deny-'))
+  try {
+    const list = join(dir, 'list.txt')
+    writeFileSync(list, 'zz-fake-codename\n')
+    const skills = { 'deny-skill': skillMd('deny-skill', 'Ship the zz-fake-codename build.') }
+    const bad = runLint(skills, { env: { PUBLIC_DENYLIST: list } })
+    assert.equal(bad.status, 1, bad.stdout + bad.stderr)
+    assert.match(bad.stdout, /deny-skill\/SKILL\.md/)
+    assert.match(bad.stdout, /L\d+ \[private-codename\]/)
+    assert.doesNotMatch(bad.stdout + bad.stderr, /zz-fake-codename/)
+    const clean = runLint({ 'deny-skill': skillMd('deny-skill', 'Ship the build.') }, { env: { PUBLIC_DENYLIST: list } })
+    assert.equal(clean.status, 0, clean.stdout + clean.stderr)
+    const skipped = runLint(skills, { env: { PUBLIC_DENYLIST: '' } })
+    assert.equal(skipped.status, 0, skipped.stdout + skipped.stderr)
+    assert.match(skipped.stderr, /notice: no denylist/)
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
 })
