@@ -20,6 +20,13 @@ method. Use the lens edition when you need the method in less than one page.
 The lens editions use the language of a martial art. They are adapted from
 Bruce Lee's Five Ways of Attack.
 
+An assistant selects a skill from its description. Thus the two descriptions of a
+pair have different triggers. The core description lists the situations, and the
+assistant loads the core for a new or unclear problem. The lens description names its
+core and has a narrow trigger: a quick, single-step check when you already know the
+method, or a request for the short version. The lens description sends all other
+work to the core. A lint checks that each lens description names its core and does not repeat a trigger clause of the core.
+
 ### Method
 
 | Core skill | Lens edition | Use it to |
@@ -97,7 +104,18 @@ directly and does not load a procedure.
 The `handoff` result measured a 648-character description. The shipped skill now
 uses a different checkpoint compatibility description, so the historical 60% recall
 is not a measurement of that current description. The other core skills have
-trigger sets but no published measurement. The lens editions have no trigger sets.
+trigger sets but no published measurement.
+
+The lens editions have trigger sets and no published measurement. Read these sets
+as family sets. Their should-load prompts describe the same situations as the prompts
+of the core. With the current descriptions, the expected result on such a prompt is
+that the core loads. Thus, for a lens set, count an attempt as a load when the lens or
+its core loaded. For a core set, count only the core. A lens that loads on a core
+prompt is a miss, because the assistant did not get the full procedure. An earlier
+run showed the reason for this rule: `silent-no-ops` loaded on 1 of 12 should-load
+attempts, and its lens `empty-hand` loaded on the other 11. At that time the two
+descriptions listed the same situations. No measurement of the current descriptions
+is published yet.
 
 Two kinds of text in the result files were redacted before publication: local
 temporary paths (now `<tmp>/...`) and the name of an assistant configuration folder
@@ -122,7 +140,9 @@ npm test
 ```
 
 This runs the lint and its self-test. The lint checks skill structure and known
-patterns for vendor names, local paths, private addresses and credentials. Git
+patterns for vendor names, local paths, private addresses and credentials. It also
+checks each lens edition against its core: the lens description must name the core,
+and the two descriptions must not share more than seven consecutive words. Git
 must be available so the repository-wide inventory can be checked. These pattern
 checks do not prove that content or commit history contains no sensitive data.
 Review the exact publish set and any private denylist before publication.
