@@ -1,5 +1,7 @@
 # impossible-task-skills
 
+[Code](https://github.com/rustybladerunner/impossible-task-skills) · [Live demo](https://impossibletask.dev/skills/) · [Project page](https://impossibletask.dev)
+
 Method skills for agent work, from [Impossible Task](https://impossibletask.dev).
 
 A skill is a folder with a `SKILL.md` file. The file has YAML frontmatter and then
