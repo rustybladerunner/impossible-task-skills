@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
-import { scanText, checkFrontmatter, parseFrontmatter, checkManifests } from './lint.mjs'
+import { scanText, checkFrontmatter, parseFrontmatter, checkManifests, checkEvalResults } from './lint.mjs'
 
 const LINT = join(dirname(fileURLToPath(import.meta.url)), 'lint.mjs')
 const DESC = 'Use when a build keeps failing and you need a method for narrowing the cause.'
@@ -118,4 +118,28 @@ test('CLI exits 1 when the name does not match its directory', () => {
   const r = runLint({ 'dir-name': skillMd('other-name', 'Fine body.') })
   assert.equal(r.status, 1, r.stdout + r.stderr)
   assert.match(r.stdout, /frontmatter-name-mismatch/)
+})
+
+const triggerSet = (...queries) => ({ queries: queries.map((query) => ({ query, should_trigger: true })) })
+const resultFor = (...queries) => ({ report: [{ skill: 's', byQuery: queries.map((query) => ({ query })) }] })
+const resultCheck = (files, result, triggers, readme) =>
+  checkEvalResults({ files, readResult: () => result, readTriggers: () => triggers, readme }).map((f) => f.why)
+
+test('checkEvalResults passes a result that matches its trigger set', () => {
+  assert.deepEqual(resultCheck(['2026-10-07-s-reps3.json'], resultFor('a', 'b'), triggerSet('b', 'a'), ''), [])
+})
+
+test('checkEvalResults fails a stale result unless its README row says so', () => {
+  const file = '2026-10-07-s-reps3.json'
+  const stale = resultCheck([file], resultFor('a', 'old'), triggerSet('a', 'new'), '| s | [results](evals/results/' + file + ') |')
+  assert.equal(stale.length, 1)
+  assert.match(stale[0], /differ/)
+  const noted = '| s | [results](evals/results/' + file + '), measured on an earlier trigger set |'
+  assert.deepEqual(resultCheck([file], resultFor('a', 'old'), triggerSet('a', 'new'), noted), [])
+})
+
+test('checkEvalResults requires dated result names and per-query records', () => {
+  assert.match(resultCheck(['s-reps3.json'], resultFor('a'), triggerSet('a'), '')[0], /YYYY-MM-DD/)
+  assert.match(resultCheck(['2026-10-07-s-reps3.json'], {}, triggerSet('a'), '')[0], /per-query/)
+  assert.match(resultCheck(['2026-10-07-s-reps3.json'], resultFor('a'), null, '')[0], /triggers\.json/)
 })
