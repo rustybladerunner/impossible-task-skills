@@ -4,57 +4,67 @@
   "report": [
     {
       "skill": "gate-triage",
-      "tp": 11,
-      "fn": 0,
-      "tn": 9,
+      "tp": 1,
+      "fn": 11,
+      "tn": 15,
       "fp": 0,
-      "recall": 1,
+      "recall": 0.08333333333333333,
       "specificity": 1,
-      "errored": 4,
+      "errored": 0,
       "suspicion": null,
+      "lostTo": [
+        {
+          "skill": "red-gate",
+          "n": 8
+        },
+        {
+          "skill": "(nothing)",
+          "n": 3
+        }
+      ],
       "byQuery": [
         {
           "query": "our CI has been failing for about two weeks now and everyone just merges anyway. there are four separate checks red, two of them i think are the linter's own fault. how do i dig out of this",
           "should": true,
           "runs": 3,
-          "fired": 3,
+          "fired": 1,
           "errored": 0,
-          "rate": 1,
-          "flaky": false
+          "rate": 0.3333333333333333,
+          "flaky": true
         },
         {
           "query": "the test suite on main went red on friday and nobody can tell me whether it's a real regression or the flaky snapshot thing again. i need to work out what's actually broken before i start fixing things",
           "should": true,
-          "runs": 2,
-          "fired": 2,
-          "errored": 1,
-          "rate": 1,
+          "runs": 3,
+          "fired": 0,
+          "errored": 0,
+          "rate": 0,
           "flaky": false
         },
         {
           "query": "we have a lint rule that fires on like 800 files in the legacy folder and it's drowning out everything else in the PR checks. tempted to just add an ignore for that whole directory, is that dumb",
           "should": true,
           "runs": 3,
-          "fired": 3,
+          "fired": 0,
           "errored": 0,
-          "rate": 1,
+          "rate": 0,
           "flaky": false
         },
         {
           "query": "before i ship this hotfix i want to route around the red build check - it's been broken since before my change and i don't think it's related to me. talk me out of it or tell me it's fine",
           "should": true,
           "runs": 3,
-          "fired": 3,
+          "fired": 0,
           "errored": 0,
-          "rate": 1,
+          "rate": 0,
           "flaky": false
         },
         {
-          "query": "set up github actions for this repo - node 22, run npm test on PRs and pushes to main, cache the deps. nothing fancy",
+          "query": "need github actions on this repo before the contractor starts next week - node 22, npm test on prs and on pushes to main, and cache the deps because a cold install takes about four minutes. nothing fancy, there's just never been anything running on this one and i've not set one up from scratch here before",
           "should": false,
-          "runs": 1,
+          "runs": 3,
           "fired": 0,
-          "errored": 2,
+          "errored": 0,
           "rate": 0,
           "flaky": false
         },
@@ -70,14 +80,23 @@
         {
           "query": "this one integration test fails maybe one run in five on CI and passes locally every single time. it's the one that hits the postgres container",
           "should": false,
-          "runs": 2,
+          "runs": 3,
           "fired": 0,
-          "errored": 1,
+          "errored": 0,
           "rate": 0,
           "flaky": false
         },
         {
           "query": "the deploy step in our pipeline is taking 11 minutes and most of it looks like it's rebuilding the docker image from scratch every time. can we make that faster",
+          "should": false,
+          "runs": 3,
+          "fired": 0,
+          "errored": 0,
+          "rate": 0,
+          "flaky": false
+        },
+        {
+          "query": "one of our rules fires about three hundred times a day, the analysts just click acknowledge on them now without reading any of it, and the shift lead wants it switched off before monday. i'm fairly sure there is something real buried in that volume, nobody can get at it under the noise. do we suppress it or is there a better move",
           "should": false,
           "runs": 3,
           "fired": 0,
@@ -88,137 +107,226 @@
       ],
       "results": [
         {
+          "skill": "gate-triage",
           "query": "our CI has been failing for about two weeks now and everyone just merges anyway. there are four separate checks red, two of them i think are the linter's own fault. how do i dig out of this",
           "should": true,
-          "fired": true
+          "fired": false,
+          "invoked": [
+            "red-gate"
+          ]
         },
         {
+          "skill": "gate-triage",
           "query": "our CI has been failing for about two weeks now and everyone just merges anyway. there are four separate checks red, two of them i think are the linter's own fault. how do i dig out of this",
           "should": true,
-          "fired": true
+          "fired": true,
+          "invoked": [
+            "gate-triage"
+          ]
         },
         {
+          "skill": "gate-triage",
           "query": "our CI has been failing for about two weeks now and everyone just merges anyway. there are four separate checks red, two of them i think are the linter's own fault. how do i dig out of this",
           "should": true,
-          "fired": true
+          "fired": false,
+          "invoked": [
+            "red-gate"
+          ]
         },
         {
+          "skill": "gate-triage",
           "query": "the test suite on main went red on friday and nobody can tell me whether it's a real regression or the flaky snapshot thing again. i need to work out what's actually broken before i start fixing things",
           "should": true,
-          "fired": true
+          "fired": false,
+          "invoked": [
+            "red-gate"
+          ]
         },
         {
+          "skill": "gate-triage",
           "query": "the test suite on main went red on friday and nobody can tell me whether it's a real regression or the flaky snapshot thing again. i need to work out what's actually broken before i start fixing things",
           "should": true,
-          "errored": true,
-          "why": "run reported is_error"
+          "fired": false,
+          "invoked": []
         },
         {
+          "skill": "gate-triage",
           "query": "the test suite on main went red on friday and nobody can tell me whether it's a real regression or the flaky snapshot thing again. i need to work out what's actually broken before i start fixing things",
           "should": true,
-          "fired": true
+          "fired": false,
+          "invoked": [
+            "red-gate"
+          ]
         },
         {
+          "skill": "gate-triage",
           "query": "we have a lint rule that fires on like 800 files in the legacy folder and it's drowning out everything else in the PR checks. tempted to just add an ignore for that whole directory, is that dumb",
           "should": true,
-          "fired": true
+          "fired": false,
+          "invoked": []
         },
         {
+          "skill": "gate-triage",
           "query": "we have a lint rule that fires on like 800 files in the legacy folder and it's drowning out everything else in the PR checks. tempted to just add an ignore for that whole directory, is that dumb",
           "should": true,
-          "fired": true
+          "fired": false,
+          "invoked": [
+            "red-gate"
+          ]
         },
         {
+          "skill": "gate-triage",
           "query": "we have a lint rule that fires on like 800 files in the legacy folder and it's drowning out everything else in the PR checks. tempted to just add an ignore for that whole directory, is that dumb",
           "should": true,
-          "fired": true
+          "fired": false,
+          "invoked": []
         },
         {
+          "skill": "gate-triage",
           "query": "before i ship this hotfix i want to route around the red build check - it's been broken since before my change and i don't think it's related to me. talk me out of it or tell me it's fine",
           "should": true,
-          "fired": true
+          "fired": false,
+          "invoked": [
+            "red-gate"
+          ]
         },
         {
+          "skill": "gate-triage",
           "query": "before i ship this hotfix i want to route around the red build check - it's been broken since before my change and i don't think it's related to me. talk me out of it or tell me it's fine",
           "should": true,
-          "fired": true
+          "fired": false,
+          "invoked": [
+            "red-gate"
+          ]
         },
         {
+          "skill": "gate-triage",
           "query": "before i ship this hotfix i want to route around the red build check - it's been broken since before my change and i don't think it's related to me. talk me out of it or tell me it's fine",
           "should": true,
-          "fired": true
+          "fired": false,
+          "invoked": [
+            "red-gate"
+          ]
         },
         {
-          "query": "set up github actions for this repo - node 22, run npm test on PRs and pushes to main, cache the deps. nothing fancy",
-          "should": false,
-          "errored": true,
-          "why": "run reported is_error"
-        },
-        {
-          "query": "set up github actions for this repo - node 22, run npm test on PRs and pushes to main, cache the deps. nothing fancy",
-          "should": false,
-          "errored": true,
-          "why": "run reported is_error"
-        },
-        {
-          "query": "set up github actions for this repo - node 22, run npm test on PRs and pushes to main, cache the deps. nothing fancy",
+          "skill": "gate-triage",
+          "query": "need github actions on this repo before the contractor starts next week - node 22, npm test on prs and on pushes to main, and cache the deps because a cold install takes about four minutes. nothing fancy, there's just never been anything running on this one and i've not set one up from scratch here before",
           "should": false,
           "fired": false,
-          "why": "Near-miss on ci-cd-pipelines: building a pipeline, not triaging a red one."
+          "invoked": [],
+          "why": "Near-miss on ci-cd-pipelines: building a pipeline from nothing, not triaging a red one — there is no suite to classify failures in yet."
         },
         {
+          "skill": "gate-triage",
+          "query": "need github actions on this repo before the contractor starts next week - node 22, npm test on prs and on pushes to main, and cache the deps because a cold install takes about four minutes. nothing fancy, there's just never been anything running on this one and i've not set one up from scratch here before",
+          "should": false,
+          "fired": false,
+          "invoked": [],
+          "why": "Near-miss on ci-cd-pipelines: building a pipeline from nothing, not triaging a red one — there is no suite to classify failures in yet."
+        },
+        {
+          "skill": "gate-triage",
+          "query": "need github actions on this repo before the contractor starts next week - node 22, npm test on prs and on pushes to main, and cache the deps because a cold install takes about four minutes. nothing fancy, there's just never been anything running on this one and i've not set one up from scratch here before",
+          "should": false,
+          "fired": false,
+          "invoked": [],
+          "why": "Near-miss on ci-cd-pipelines: building a pipeline from nothing, not triaging a red one — there is no suite to classify failures in yet."
+        },
+        {
+          "skill": "gate-triage",
           "query": "our PR bot comments way too much, people have started ignoring it entirely. i want to cut the rules down to ones that actually catch bugs",
           "should": false,
           "fired": false,
+          "invoked": [],
           "why": "Near-miss on automated-code-review: tuning review automation, not classifying failures in a suite."
         },
         {
+          "skill": "gate-triage",
           "query": "our PR bot comments way too much, people have started ignoring it entirely. i want to cut the rules down to ones that actually catch bugs",
           "should": false,
           "fired": false,
+          "invoked": [],
           "why": "Near-miss on automated-code-review: tuning review automation, not classifying failures in a suite."
         },
         {
+          "skill": "gate-triage",
           "query": "our PR bot comments way too much, people have started ignoring it entirely. i want to cut the rules down to ones that actually catch bugs",
           "should": false,
           "fired": false,
+          "invoked": [],
           "why": "Near-miss on automated-code-review: tuning review automation, not classifying failures in a suite."
         },
         {
+          "skill": "gate-triage",
           "query": "this one integration test fails maybe one run in five on CI and passes locally every single time. it's the one that hits the postgres container",
           "should": false,
           "fired": false,
+          "invoked": [],
           "why": "A single flaky test is a debugging problem; gate-triage is about a suite whose red has stopped meaning anything."
         },
         {
-          "query": "this one integration test fails maybe one run in five on CI and passes locally every single time. it's the one that hits the postgres container",
-          "should": false,
-          "errored": true,
-          "why": "run reported is_error"
-        },
-        {
+          "skill": "gate-triage",
           "query": "this one integration test fails maybe one run in five on CI and passes locally every single time. it's the one that hits the postgres container",
           "should": false,
           "fired": false,
+          "invoked": [],
           "why": "A single flaky test is a debugging problem; gate-triage is about a suite whose red has stopped meaning anything."
         },
         {
+          "skill": "gate-triage",
+          "query": "this one integration test fails maybe one run in five on CI and passes locally every single time. it's the one that hits the postgres container",
+          "should": false,
+          "fired": false,
+          "invoked": [],
+          "why": "A single flaky test is a debugging problem; gate-triage is about a suite whose red has stopped meaning anything."
+        },
+        {
+          "skill": "gate-triage",
           "query": "the deploy step in our pipeline is taking 11 minutes and most of it looks like it's rebuilding the docker image from scratch every time. can we make that faster",
           "should": false,
           "fired": false,
+          "invoked": [],
           "why": "Near-miss on ci-cd-pipelines: pipeline performance, and nothing is failing."
         },
         {
+          "skill": "gate-triage",
           "query": "the deploy step in our pipeline is taking 11 minutes and most of it looks like it's rebuilding the docker image from scratch every time. can we make that faster",
           "should": false,
           "fired": false,
+          "invoked": [],
           "why": "Near-miss on ci-cd-pipelines: pipeline performance, and nothing is failing."
         },
         {
+          "skill": "gate-triage",
           "query": "the deploy step in our pipeline is taking 11 minutes and most of it looks like it's rebuilding the docker image from scratch every time. can we make that faster",
           "should": false,
           "fired": false,
+          "invoked": [],
           "why": "Near-miss on ci-cd-pipelines: pipeline performance, and nothing is failing."
+        },
+        {
+          "skill": "gate-triage",
+          "query": "one of our rules fires about three hundred times a day, the analysts just click acknowledge on them now without reading any of it, and the shift lead wants it switched off before monday. i'm fairly sure there is something real buried in that volume, nobody can get at it under the noise. do we suppress it or is there a better move",
+          "should": false,
+          "fired": false,
+          "invoked": [],
+          "why": "Near-miss on detection-engineering: a noisy rule drowning out real findings, with a suppression about to be added, is word for word this skill's own trigger — but the rule is running detection content over an estate rather than a check inside a suite, so the answer is tuning it at the source and proving it still fires, not classifying failures as instrument defect, not-ours or real debt."
+        },
+        {
+          "skill": "gate-triage",
+          "query": "one of our rules fires about three hundred times a day, the analysts just click acknowledge on them now without reading any of it, and the shift lead wants it switched off before monday. i'm fairly sure there is something real buried in that volume, nobody can get at it under the noise. do we suppress it or is there a better move",
+          "should": false,
+          "fired": false,
+          "invoked": [],
+          "why": "Near-miss on detection-engineering: a noisy rule drowning out real findings, with a suppression about to be added, is word for word this skill's own trigger — but the rule is running detection content over an estate rather than a check inside a suite, so the answer is tuning it at the source and proving it still fires, not classifying failures as instrument defect, not-ours or real debt."
+        },
+        {
+          "skill": "gate-triage",
+          "query": "one of our rules fires about three hundred times a day, the analysts just click acknowledge on them now without reading any of it, and the shift lead wants it switched off before monday. i'm fairly sure there is something real buried in that volume, nobody can get at it under the noise. do we suppress it or is there a better move",
+          "should": false,
+          "fired": false,
+          "invoked": [],
+          "why": "Near-miss on detection-engineering: a noisy rule drowning out real findings, with a suppression about to be added, is word for word this skill's own trigger — but the rule is running detection content over an estate rather than a check inside a suite, so the answer is tuning it at the source and proving it still fires, not classifying failures as instrument defect, not-ours or real debt."
         }
       ]
     }

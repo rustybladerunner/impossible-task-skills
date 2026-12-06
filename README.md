@@ -81,10 +81,17 @@ or correct refusals.
 |:--|--:|--:|--:|:--|
 | `concurrent-writers` | 12/12 | 11/11 | 1/24 | [results](evals/results/2026-10-07-concurrent-writers-reps3.json) |
 | `fix-once` | 10/10 | 16/16 | 4/30 | [results](evals/results/2026-10-07-fix-once-reps3.json) |
-| `gate-triage` | 11/11 | 9/9 | 4/24 | [results](evals/results/2026-10-07-gate-triage-reps3.json), measured on an earlier trigger set |
-| `silent-no-ops` | 12/12 | 10/10 | 2/24 | [results](evals/results/2026-10-07-silent-no-ops-reps3.json), measured on an earlier trigger set |
+| `gate-triage` | 1/12 | 15/15 | 0/27 | [results](evals/results/2026-12-06-gate-triage-reps3.json), with `red-gate` also installed |
+| `silent-no-ops` | 1/12 | 12/12 | 0/24 | [results](evals/results/2026-12-06-silent-no-ops-reps3.json), with `empty-hand` also installed |
 | `handoff` | 9/15 | 15/15 | Not recorded | [results](evals/results/2026-08-26-handoff-reps3.json) |
 | `grill-yourself` | 0/15 | 15/15 | Not recorded | [results](evals/results/2026-08-26-grill-yourself-reps3.json) |
+
+The 2026-12-06 re-runs of `gate-triage` and `silent-no-ops` used their current trigger
+sets on a host that also had the matching lens installed. The lens loaded instead on
+most should-load prompts (`red-gate` in 8 of 12, `empty-hand` in 11 of 12). Until the
+core and lens descriptions are separated, install only one of each pair. The same
+re-run found that `gate-triage` had not loaded at all: its description held an unquoted
+`: `, which is invalid YAML. The description is fixed, and the lint now rejects it.
 
 We publish the failures too. Before a description rewrite, `handoff` did not load on
 any should-load prompt (one run of each prompt). After the rewrite, it loaded on 9 of 15
