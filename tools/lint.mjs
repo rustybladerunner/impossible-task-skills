@@ -258,6 +258,16 @@ export function checkFrontmatter(fm, dirName, body = '') {
   const warn = (rule, why, match = '') => ({ rule, severity: 'warn', why, line: 1, match, text: '' })
   if (!fm) return [err('frontmatter-missing', 'A SKILL.md must open with a YAML frontmatter block.')]
 
+  // parseFrontmatter reads key: value lines leniently; a real YAML loader does
+  // not. An unquoted value holding ": " or " #" is a parse error (or a silent
+  // comment), and the host then drops the whole skill without a word.
+  const block = /^---\r?\n([\s\S]*?)\r?\n---/.exec(body)
+  for (const line of block ? block[1].split(/\r?\n/) : []) {
+    const kv = /^([A-Za-z0-9_-]+)\s*:\s*(.*)$/.exec(line)
+    if (kv && kv[2] && !/^["'|>]/.test(kv[2]) && /: |\s#/.test(kv[2]))
+      errs.push(err('frontmatter-yaml-plain-scalar', 'Unquoted `' + kv[1] + '` contains ": " or " #", which YAML rejects; the host will not load this skill. Reword or quote the value.', kv[1]))
+  }
+
   if (!fm.name) errs.push(err('frontmatter-name', 'Frontmatter needs a `name`.'))
   else {
     if (fm.name !== dirName)
@@ -491,6 +501,7 @@ const FM_CASES = [
   ['frontmatter-name-mismatch', { name: 'ok-skill', description: 'x'.repeat(60) }, 'other-dir', ''],
   ['frontmatter-missing',    null, 'ok-skill', ''],
   ['frontmatter-description', { name: 'ok-skill' }, 'ok-skill', ''],
+  ['frontmatter-yaml-plain-scalar', { name: 'ok-skill', description: 'x'.repeat(60) }, 'ok-skill', '---\nname: ok-skill\ndescription: Sort each failure into one class: a, b or c.\n---\n'],
   // must produce NO error: a fully spec-conformant skill
   [null, { name: 'ui-validate', description: 'x'.repeat(200) }, 'ui-validate', '# body\n'],
   [null, { name: 'a', description: 'x'.repeat(60) }, 'a', ''],
