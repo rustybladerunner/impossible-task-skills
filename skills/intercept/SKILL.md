@@ -1,6 +1,6 @@
 ---
 name: intercept
-description: Stop a third attempt at the same fix. Commit to one attack from a closed menu, with a falsifier. Use when a fix failed two times. Use when two plausible attacks exist and nothing decides between them. Use when attempts are started and dropped. Use when the task as written rests on a premise that the code contradicts.
+description: Short card for `five-ways`. Name one attack from the closed menu and one falsifier before the next attempt. Use for a quick choice when you already know the five ways, or when someone asks for the short version. For a stuck problem that needs the full taxonomy and the blocked check, load `five-ways`, the full procedure.
 ---
 
 # Intercept

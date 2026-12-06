@@ -1,6 +1,6 @@
 ---
 name: whose-move
-description: Decide if an obstacle is yours to move before you choose an attack. Use when work collects behind a licence, an operator decision, the tree of another session, a missing credential, or busy hardware. Use when a runner looks thrifty because it used almost none of its budget. Use when ready items have no verifiable finish and agents select them again and again.
+description: Short card for step 0 of `five-ways`. Decide if an obstacle is yours to move before you choose an attack. Use for a quick ownership check on one obstacle, such as a missing credential or a path that another session holds, or when someone asks for the short version. For a stuck problem that needs a choice of attack, load `five-ways`, the full procedure.
 ---
 
 # Whose move

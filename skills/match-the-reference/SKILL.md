@@ -1,6 +1,6 @@
 ---
 name: match-the-reference
-description: Close a visual or behavioural task only when a fresh capture of the real thing matches its reference. Use before you declare a user-visible change done, and when a compile, a count, a bounds check, or a settings read-back is about to replace the result as evidence.
+description: Short card for `reference-match-loop`. Take one new capture of the real result and put it next to the reference. Use for a quick check of a single change when you already know the method, or when someone asks for the short version. For a task that you are about to close, or a validator that was never red, load `reference-match-loop`, the full procedure.
 ---
 
 # Match the reference

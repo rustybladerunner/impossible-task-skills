@@ -1,6 +1,6 @@
 ---
 name: refuse-the-strike
-description: Test a new tool, model, framework, repository or viral essay with a five-test filter, and record watch, skip or adopt. Use when a forwarded thread contains salary tiers and "ship it this weekend" claims. Use when adoption of a contender would remove the tracing, retries and auth that you already have. Use when a missing licence is the only reason that you want to refuse. Use when the same adoption argument starts again because nobody recorded the last verdict.
+description: Short card for `skip-cost`. Run the five tests on one contender and record watch, skip or adopt. Use for a quick verdict on a single link when you already know the tests, or when someone asks for the short version. For an adoption that replaces parts that you already have, or an argument that starts again, load `skip-cost`, the full procedure.
 ---
 
 # Refuse the strike

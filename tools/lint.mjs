@@ -405,6 +405,71 @@ export function checkTriggerSets({ skills, readTriggers }) {
   return findings
 }
 
+// ------------------------------------------------------------ edition pairs
+// A lens edition is the short card for a core skill. An assistant selects a
+// skill from its description alone. When a lens repeats the trigger clauses of
+// its core, the two compete for the same prompts and the short one can win:
+// one core skill loaded on 1 of 12 should-load attempts while its lens took
+// the other 11. So a lens description must name its core, and must not repeat
+// a long run of the core's words.
+const EDITION_RE = /^Lens edition of `([a-z0-9-]+)`/m
+const SHARED_RUN_MAX = 7
+
+const descriptionWords = (text) => text.toLowerCase().replace(/[^a-z0-9\s-]/g, ' ').split(/\s+/).filter(Boolean)
+
+/** The longest run of consecutive words that two texts share. */
+export function longestSharedRun(a, b) {
+  const A = descriptionWords(a)
+  const B = descriptionWords(b)
+  let best = []
+  for (let i = 0; i < A.length; i++) {
+    for (let j = 0; j < B.length; j++) {
+      let k = 0
+      while (i + k < A.length && j + k < B.length && A[i + k] === B[j + k]) k++
+      if (k > best.length) best = A.slice(i, i + k)
+    }
+  }
+  return best
+}
+
+/** The core skill that a SKILL.md declares itself a lens edition of, or null. */
+export function editionOf(text) {
+  const m = EDITION_RE.exec(text)
+  return m ? m[1] : null
+}
+
+/**
+ * Pure: `skills` is a list of { name, description, text }, where `text` is the
+ * whole SKILL.md. The pairing comes from the lens's own body line.
+ */
+export function checkEditionPairs({ skills }) {
+  const findings = []
+  const byName = new Map(skills.map((s) => [s.name, s]))
+  for (const lens of skills) {
+    const coreName = editionOf(lens.text || '')
+    if (!coreName) continue
+    const file = 'skills/' + lens.name + '/SKILL.md'
+    const finding = (rule, why, match = '') => findings.push({ file, rule, severity: 'error', why, line: 1, match, text: '' })
+    const core = byName.get(coreName)
+    if (!core || coreName === lens.name) {
+      finding('edition-core-missing', 'This skill says it is a lens edition of "' + coreName + '", and no such core skill exists.', coreName)
+      continue
+    }
+    if (editionOf(core.text || '')) {
+      finding('edition-core-missing', 'The core "' + coreName + '" is itself a lens edition. Point this lens at the full version.', coreName)
+      continue
+    }
+    const description = lens.description || ''
+    const named = new RegExp('(^|[^a-z0-9-])' + coreName + '($|[^a-z0-9-])').test(description)
+    if (!named)
+      finding('edition-names-core', 'A lens description must name its core skill "' + coreName + '", so that an assistant can tell the short card from the full procedure.', coreName)
+    const run = longestSharedRun(description, core.description || '')
+    if (run.length > SHARED_RUN_MAX)
+      finding('edition-shared-trigger', 'The lens and its core "' + coreName + '" share ' + run.length + ' consecutive description words (limit ' + SHARED_RUN_MAX + '). Identical trigger clauses make the two compete for the same prompts.', run.join(' '))
+  }
+  return findings
+}
+
 /**
  * Every file this repo would ship: tracked AND untracked-but-not-ignored.
  *
@@ -729,6 +794,7 @@ function main() {
 
   const skillDirs = readdirSync(SKILLS_DIR).filter((d) => statSync(join(SKILLS_DIR, d)).isDirectory())
   const report = []
+  const editionInput = []
 
   for (const dir of skillDirs) {
     const skillMd = join(SKILLS_DIR, dir, 'SKILL.md')
@@ -742,7 +808,11 @@ function main() {
     for (const file of walk(join(SKILLS_DIR, dir))) {
       const text = readFileSync(file, 'utf8')
       const findings = scanText(text, { extraRules })
-      if (basename(file) === 'SKILL.md') findings.push(...checkFrontmatter(parseFrontmatter(text), dir, text))
+      if (basename(file) === 'SKILL.md') {
+        const fm = parseFrontmatter(text)
+        findings.push(...checkFrontmatter(fm, dir, text))
+        if (file === skillMd) editionInput.push({ name: dir, description: fm?.description || '', text })
+      }
       if (findings.length) report.push({ file: relative(ROOT, file).replace(/\\/g, '/'), findings })
     }
   }
@@ -817,6 +887,8 @@ function main() {
     readTriggers: (skill) => readJson('evals/' + skill + '/triggers.json'),
   })
   for (const f of triggerFindings) report.push({ file: f.file, findings: [f] })
+
+  for (const f of checkEditionPairs({ skills: editionInput })) report.push({ file: f.file, findings: [f] })
 
   const resultsDir = join(ROOT, 'evals', 'results')
   if (existsSync(resultsDir)) {

@@ -1,6 +1,6 @@
 ---
 name: red-gate
-description: Triage a red gate, CI job, or lint suite. Put each failure into one class (instrument defect, not yours, or real debt), then fix it at the source. Use when a gate has been red so long that people route around it, when a noisy rule hides real findings, or when you are about to add an ignore, a suppression, or a baseline to make a check pass.
+description: Short card for `gate-triage`. Put each failure into one class (instrument defect, not yours, or real debt) and fix it at the source. Use for a quick sort of one or two failures when you already know the classes, or when someone asks for the short version. For a suite that has been red for a long time, or before you add a suppression, load `gate-triage`, the full procedure.
 ---
 
 # Red gate
