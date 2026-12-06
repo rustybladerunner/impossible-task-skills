@@ -1,6 +1,6 @@
 ---
 name: empty-hand
-description: Catch an operation that reports success and changes nothing. Use when you drive an application, editor, or content tool over a socket, plugin, headless mode, or CLI; when a script ran without error and the file that it should have written is unchanged; when a capture continues to return the previous image; or when the same job exists twice because someone wrote it for the wrong transport.
+description: Short card for `silent-no-ops`. Do one operation, then compare the bytes on disk with the previous artifact. Use for a quick check of a single write when you already know the method, or when someone asks for the short version. For an unknown cause, a transport decision, or a duplicate script, load `silent-no-ops`, the full procedure.
 ---
 
 # Empty hand

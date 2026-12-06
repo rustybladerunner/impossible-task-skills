@@ -1,6 +1,6 @@
 ---
 name: pass-the-mat
-description: Leave a piece of work so that the next session can act without the transcript. Use when you stop, when you hand work to another person, when part of the task did not run, or when the session found a non-obvious fact that the chat will lose.
+description: Short card for `handoff`. Write what changed, what ran, what did not run, and the single next step. Use for a quick note at the end of a small task when you already know the method, or when someone asks for the short version. For a stop in the middle of long work or a transfer to another person, load `handoff`, the full procedure.
 ---
 
 # Pass the mat

@@ -1,6 +1,6 @@
 ---
 name: burn-the-questions
-description: Build the full question inventory for a plan, then answer every question that you can by lookup, measurement, research or a recorded default. Use at the start of a large directive, before you ask the operator to grill a plan, or when a plan seems underspecified and your next step would be a list of questions.
+description: Short card for `grill-yourself`. List the open questions of a plan and close each one by lookup, measurement or a recorded default. Use for a quick pass on a small plan when you already know the method, or when someone asks for the short version. For a large directive or a plan with many unknowns, load `grill-yourself`, the full procedure.
 ---
 
 # Burn the questions

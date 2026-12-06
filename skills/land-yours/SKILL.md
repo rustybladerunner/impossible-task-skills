@@ -1,6 +1,6 @@
 ---
 name: land-yours
-description: Commit only the paths that belong to this change, in a tree that other sessions also use. Use when several sessions have uncommitted work, when your edit shares a file with work that is not ready, when a previous commit included a build folder or an unrelated path, or before you commit a staged set that you have not read back.
+description: Short card for `scoped-commit`. Stage by explicit path, read the staged set back, then commit. Use for a quick commit of a few known paths when you already know the method, or when someone asks for the short version. For a tree with work from several sessions, a file with mixed edits, or house rules for the message, load `scoped-commit`, the full procedure.
 ---
 
 # Land yours

@@ -1,6 +1,6 @@
 ---
 name: catch-it
-description: Turn a bug that you just understood into a check that fails on the bug and passes after the fix. Use immediately after you reproduce a defect. Use when the same bug occurred more than once. Use when you are about to write a prose rule instead of a failing check. Use when a fix is about to ship and nothing proves that it stays fixed.
+description: Short card for `fix-once`. Write one check that fails on the bug and passes after the fix. Use for a quick pass on a single small defect when you already know the method, or when someone asks for the short version. For a bug that came back, a rule that needs enforcement, or a check that must run on every change, load `fix-once`, the full procedure.
 ---
 
 # Catch it

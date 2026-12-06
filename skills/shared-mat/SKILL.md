@@ -1,6 +1,6 @@
 ---
 name: shared-mat
-description: Work in a repository that several people or agent sessions write to at the same time. Use when a commit disappeared after someone else rebased. Use when the staged work of another session went into your commit. Use before any history rewrite on a shared branch. Use when two editors have the same binary open. Use before you stage, reset, delete or edit a path that another session can hold.
+description: Short card for `concurrent-writers`. Before one change, list the paths that other sessions hold and leave them alone. Use for a quick check in a shared tree when you already know the method, or when someone asks for the short version. For a lost commit, a history rewrite, or a protocol for file ownership, load `concurrent-writers`, the full procedure.
 ---
 
 # Shared mat

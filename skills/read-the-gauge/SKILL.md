@@ -1,6 +1,6 @@
 ---
 name: read-the-gauge
-description: Record what a system already reports as a committed baseline before you change the system. Use when you inherit a suite that nobody has run. Use when a sweep fails in several places and the common cause is the real blocker. Use when a reading is too extreme to be a measurement. Use when the before-numbers exist only in scrollback.
+description: Short card for `baseline-first`. Run a check that the system already ships and commit its output before the first edit. Use for a quick baseline of one known check when you already know the method, or when someone asks for the short version. For an inherited suite, a sweep with several failures, or a reading that cannot be true, load `baseline-first`, the full procedure.
 ---
 
 # Read the gauge
