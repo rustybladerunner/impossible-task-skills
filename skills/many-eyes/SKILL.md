@@ -1,6 +1,6 @@
 ---
 name: many-eyes
-description: Review a target through several independent written rubrics. Then keep only the findings that pass a quorum and a check against the code. Use before you commit to an architecture, a plan, or a large refactor, or when someone asks what a sceptic would say.
+description: Short card for `perspective-gate`. Apply several separate rubrics to one target and keep the findings that a quorum supports. Use for a quick review of a small target when you already know the method, or when someone asks for the short version. For an architecture, a plan, a large refactor, or a new set of rubrics, load `perspective-gate`, the full procedure.
 ---
 
 # Many eyes

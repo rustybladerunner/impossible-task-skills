@@ -1,6 +1,6 @@
 ---
 name: one-hog
-description: Measure a performance complaint, fix the single dominant cost, and measure again. Use when something is laggy, slow, or pegging the CPU or GPU, and when an optimization is about to start from a guess.
+description: Short card for `perf-pass`. Time the suspect, change the one largest cost, and time it again. Use for a quick check of a single suspect when you already know the method, or when someone asks for the short version. For an open performance complaint or a regression with no known cause, load `perf-pass`, the full procedure.
 ---
 
 # One hog
