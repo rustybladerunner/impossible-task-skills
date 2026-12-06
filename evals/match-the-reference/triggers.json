@@ -1,0 +1,33 @@
+{
+  "skill_name": "match-the-reference",
+  "note": "Negative cases are near-misses against catch-it (a code-level failing check for a logic bug, not a visual capture), reference-match-loop (the full version, wanted when starting a study of a named reference) and empty-hand (a capture that is stale because the tool returns the previous image, which is a transport problem). match-the-reference closes a user-visible change only against a fresh capture of the real thing.",
+  "queries": [
+    {
+      "query": "i changed the button styles and the build is green and the unit tests pass. before i tell the designer it's done, how do i actually confirm it looks like the mockup",
+      "should_trigger": true
+    },
+    {
+      "query": "i imported the character model and the import log says success with the right vertex count and bounds, so i'm calling it finished. is that enough",
+      "should_trigger": true
+    },
+    {
+      "query": "the last three fixes for the sidebar animation each got closed because the config echoed the right easing values, but the animation still stutters in the browser. how should i decide when it's really done",
+      "should_trigger": true
+    },
+    {
+      "query": "the discount calculation returns the wrong total when two coupons stack. i've reproduced it with a unit test, now turn that into a regression check before i fix it",
+      "should_trigger": false,
+      "why": "Near-miss on catch-it: a logic defect closed by a failing automated check, with no visual reference involved."
+    },
+    {
+      "query": "my screenshot helper keeps returning the previous run's image even after i change the scene. i can't compare anything until that's sorted",
+      "should_trigger": false,
+      "why": "Near-miss on empty-hand: the capture tool silently not updating is a transport diagnosis; comparing to a reference comes after."
+    },
+    {
+      "query": "write a short readme section explaining how to take screenshots of the app for the docs, including the window size to use",
+      "should_trigger": false,
+      "why": "Documentation about taking screenshots; nothing is being declared done against a reference."
+    }
+  ]
+}

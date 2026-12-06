@@ -1,5 +1,9 @@
 # impossible-task-skills
 
+[Code](https://github.com/rustybladerunner/impossible-task-skills) · [Live demo](https://impossibletask.dev/skills/) · [Project page](https://impossibletask.dev)
+
+![The skills page on impossibletask.dev scrolling through the Method, Judgment and Loops groups (22-second recording).](docs/demo.gif)
+
 Method skills for agent work, from [Impossible Task](https://impossibletask.dev).
 
 A skill is a folder with a `SKILL.md` file. The file has YAML frontmatter and then
@@ -75,10 +79,10 @@ or correct refusals.
 
 | Skill | Recall | Specificity | Errored / attempted | Data |
 |:--|--:|--:|--:|:--|
-| `concurrent-writers` | 12/12 | 11/11 | 1/24 | [results](evals/results/concurrent-writers-reps3.json) |
-| `fix-once` | 10/10 | 16/16 | 4/30 | [results](evals/results/fix-once-reps3.json) |
-| `gate-triage` | 11/11 | 9/9 | 4/24 | [results](evals/results/gate-triage-reps3.json) |
-| `silent-no-ops` | 12/12 | 10/10 | 2/24 | [results](evals/results/silent-no-ops-reps3.json) |
+| `concurrent-writers` | 12/12 | 11/11 | 1/24 | [results](evals/results/2026-10-07-concurrent-writers-reps3.json) |
+| `fix-once` | 10/10 | 16/16 | 4/30 | [results](evals/results/2026-10-07-fix-once-reps3.json) |
+| `gate-triage` | 11/11 | 9/9 | 4/24 | [results](evals/results/2026-10-07-gate-triage-reps3.json), measured on an earlier trigger set |
+| `silent-no-ops` | 12/12 | 10/10 | 2/24 | [results](evals/results/2026-10-07-silent-no-ops-reps3.json), measured on an earlier trigger set |
 | `handoff` | 9/15 | 15/15 | Not recorded | [results](evals/results/2026-08-26-handoff-reps3.json) |
 | `grill-yourself` | 0/15 | 15/15 | Not recorded | [results](evals/results/2026-08-26-grill-yourself-reps3.json) |
 
