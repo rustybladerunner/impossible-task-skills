@@ -1,0 +1,33 @@
+{
+  "skill_name": "land-yours",
+  "note": "Negative cases are near-misses against shared-mat (the broader several-writers protocol: lost commits, history rewrites, deleting, binaries held open, rather than the act of committing your own paths), pass-the-mat (writing a handoff note after stopping) and plain commit-message style questions. land-yours is the commit step in a tree other sessions also use.",
+  "queries": [
+    {
+      "query": "git status shows like thirty modified files and only three of them are mine from this change. i need to commit just my three without dragging the rest along",
+      "should_trigger": true
+    },
+    {
+      "query": "i edited a config file that someone else also has uncommitted changes in. only my hunk is ready to go. how do i commit just that part",
+      "should_trigger": true
+    },
+    {
+      "query": "last time my commit accidentally included a build folder and some random notes file, and i only noticed a week later. i'm about to commit again, what should i check first",
+      "should_trigger": true
+    },
+    {
+      "query": "my teammate rebased the shared branch and now my commit from yesterday is just gone from the log. how do i get it back and stop this happening",
+      "should_trigger": false,
+      "why": "Near-miss on shared-mat: a vanished commit after someone else's history rewrite is a several-writers recovery problem, not choosing which of your paths to stage."
+    },
+    {
+      "query": "i'm stopping for the day and a colleague takes over tomorrow. what do i need to write down so they can continue without reading this whole chat",
+      "should_trigger": false,
+      "why": "Near-miss on pass-the-mat: leaving notes for the next session, not committing a scoped change."
+    },
+    {
+      "query": "what's a good convention for commit message subject lines? i keep writing them as full sentences and they get cut off in the log",
+      "should_trigger": false,
+      "why": "Commit message style, which has nothing to do with which paths are staged."
+    }
+  ]
+}

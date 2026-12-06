@@ -1,0 +1,33 @@
+{
+  "skill_name": "read-the-gauge",
+  "note": "Negative cases are near-misses against one-hog (a real slowness to profile and fix, rather than capturing what existing instrumentation reports), red-gate (a gate that is already red and needs failures classified) and empty-hand (a success that changed nothing). read-the-gauge records a committed, diffable baseline from what a system already reports before you change it.",
+  "queries": [
+    {
+      "query": "i inherited a test suite that nobody has run in a year and my plan is to delete the whole harness and write a fresh one. should i run it first or is that a waste of time",
+      "should_trigger": true
+    },
+    {
+      "query": "i ran the full sweep and six things failed in different places. i'm about to fix the first one i saw, but i suspect they share a cause",
+      "should_trigger": true
+    },
+    {
+      "query": "the before numbers for this refactor only exist in my terminal scrollback and i'm about to clear it. how do i keep them in a way someone can diff later",
+      "should_trigger": true
+    },
+    {
+      "query": "the page feels slow and the profiler shows one function eating most of the frame time. help me fix that one and prove it got faster",
+      "should_trigger": false,
+      "why": "Near-miss on one-hog: the cost is already measured and dominant; the task is to cut it and re-measure."
+    },
+    {
+      "query": "ci has been red for a month and everybody ignores it. sort the failures into ones that are the checks' fault, ones that are not ours and real problems",
+      "should_trigger": false,
+      "why": "Near-miss on red-gate: classifying the failures of a chronically red gate, not recording a pre-change baseline."
+    },
+    {
+      "query": "the upload command says it finished but the bucket is empty. what went wrong",
+      "should_trigger": false,
+      "why": "Near-miss on empty-hand: an operation reporting success while changing nothing."
+    }
+  ]
+}

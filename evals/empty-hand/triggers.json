@@ -1,0 +1,33 @@
+{
+  "skill_name": "empty-hand",
+  "note": "Negative cases are near-misses against catch-it (a reproducible bug that needs a regression check, not a silent no-op), read-the-gauge (an unexplained reading to baseline) and one-hog (a slow thing to profile). empty-hand is for automation that says it worked while the artifact on disk is unchanged.",
+  "queries": [
+    {
+      "query": "my script that updates the project file over the editor's plugin socket prints 'saved' every time, but when i open the file nothing has changed. i've run it four times",
+      "should_trigger": true
+    },
+    {
+      "query": "the screenshot tool keeps handing me back the exact same image as the last run even though i moved the camera. i'm about to write a second script that does it headless instead",
+      "should_trigger": true
+    },
+    {
+      "query": "i exported the model twice with different input settings and the two files are byte-identical. the export command returned success both times, what's going on",
+      "should_trigger": true
+    },
+    {
+      "query": "the invoice total is wrong when a discount code is stacked with free shipping. i can make it happen every time with a specific cart, how do i lock this down so it never regresses",
+      "should_trigger": false,
+      "why": "Near-miss on catch-it: a reproducible defect that needs a failing check. Nothing is reporting success while doing nothing."
+    },
+    {
+      "query": "the nightly job reports 3.2 million failures out of 400 requests, which obviously can't be right. before i touch the code i want to find out what the counter is actually counting",
+      "should_trigger": false,
+      "why": "Near-miss on read-the-gauge: an absurd reading means the instrument is suspect, which is a baselining problem, not a write that silently did nothing."
+    },
+    {
+      "query": "the export script does write the file but it takes almost nine minutes now and the fan is screaming the whole time. figure out where the time goes",
+      "should_trigger": false,
+      "why": "Near-miss on one-hog: the operation works and writes; the complaint is cost, which gets measured and profiled."
+    }
+  ]
+}

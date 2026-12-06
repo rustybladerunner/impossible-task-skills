@@ -348,6 +348,63 @@ function walk(dir) {
   return out
 }
 
+// Eval results must describe the trigger set they sit beside. A result whose
+// queries differ from evals/<skill>/triggers.json was measured on an older set;
+// that is allowed only when the README row for it says so in words, so a stale
+// recall figure can never pass as a measurement of the current prompts.
+const RESULT_NAME_RE = /^\d{4}-\d{2}-\d{2}-([a-z0-9-]+)-reps\d+\.json$/
+const STALE_NOTE = 'measured on an earlier trigger set'
+
+export function resultQueries(result) {
+  if (Array.isArray(result.report)) return result.report.flatMap((r) => r.byQuery.map((q) => q.query))
+  if (Array.isArray(result.perQuery)) return result.perQuery.map((q) => q.query)
+  return null
+}
+
+export function checkEvalResults({ files, readResult, readTriggers, readme }) {
+  const findings = []
+  const finding = (file, why) => findings.push({ file, rule: 'eval-result', severity: 'error', why, line: 0, match: '', text: '' })
+  for (const name of files) {
+    const file = 'evals/results/' + name
+    const m = RESULT_NAME_RE.exec(name)
+    if (!m) { finding(file, 'Result files are named YYYY-MM-DD-<skill>-reps<N>.json.'); continue }
+    const triggers = readTriggers(m[1])
+    if (!triggers) { finding(file, 'No evals/' + m[1] + '/triggers.json for this result.'); continue }
+    const measured = resultQueries(readResult(name) || {})
+    if (!measured) { finding(file, 'Result has no per-query records to compare.'); continue }
+    const current = new Set(triggers.queries.map((q) => q.query))
+    const recorded = new Set(measured)
+    if (current.size === recorded.size && [...current].every((q) => recorded.has(q))) continue
+    const row = readme.split('\n').find((l) => l.includes(file))
+    if (!row) finding(file, 'Result differs from its trigger set and the README does not list it.')
+    else if (!row.includes(STALE_NOTE)) finding(file, 'Result queries differ from evals/' + m[1] + '/triggers.json; re-run it or add "' + STALE_NOTE + '" to its README row.')
+  }
+  return findings
+}
+
+const MIN_PER_SIDE = 3
+
+/**
+ * Every skill needs a trigger set with at least three should-load and three
+ * should-not-load queries. Pure: `readTriggers(skill)` returns parsed JSON or null.
+ */
+export function checkTriggerSets({ skills, readTriggers }) {
+  const findings = []
+  for (const skill of skills) {
+    const file = 'evals/' + skill + '/triggers.json'
+    const finding = (why) => findings.push({ file, rule: 'trigger-set-missing', severity: 'error', why, line: 0, match: '', text: '' })
+    const set = readTriggers(skill)
+    if (!set) { finding('Skill "' + skill + '" has no ' + file + '.'); continue }
+    const queries = Array.isArray(set.queries) ? set.queries : []
+    const yes = queries.filter((q) => q && q.should_trigger === true).length
+    const no = queries.filter((q) => q && q.should_trigger === false).length
+    if (yes < MIN_PER_SIDE || no < MIN_PER_SIDE) {
+      finding(file + ' needs at least ' + MIN_PER_SIDE + ' should-load and ' + MIN_PER_SIDE + ' should-not entries; it has ' + yes + ' and ' + no + '.')
+    }
+  }
+  return findings
+}
+
 /**
  * Every file this repo would ship: tracked AND untracked-but-not-ignored.
  *
@@ -754,6 +811,23 @@ function main() {
     dirExists: (src) => existsSync(join(ROOT, src.replace(/^\.\//, '') || '.')),
   })
   if (manifestFindings.length) report.push({ file: '.claude-plugin/', findings: manifestFindings })
+
+  const triggerFindings = checkTriggerSets({
+    skills: skillDirs.filter((d) => existsSync(join(SKILLS_DIR, d, 'SKILL.md'))),
+    readTriggers: (skill) => readJson('evals/' + skill + '/triggers.json'),
+  })
+  for (const f of triggerFindings) report.push({ file: f.file, findings: [f] })
+
+  const resultsDir = join(ROOT, 'evals', 'results')
+  if (existsSync(resultsDir)) {
+    const resultFindings = checkEvalResults({
+      files: readdirSync(resultsDir).filter((f) => f.endsWith('.json')),
+      readResult: (name) => readJson('evals/results/' + name),
+      readTriggers: (skill) => readJson('evals/' + skill + '/triggers.json'),
+      readme: existsSync(join(ROOT, 'README.md')) ? readFileSync(join(ROOT, 'README.md'), 'utf8') : '',
+    })
+    for (const f of resultFindings) report.push({ file: f.file, findings: [f] })
+  }
 
   const errors = report.flatMap((r) => r.findings.filter((f) => f.severity === 'error'))
   const warns = report.flatMap((r) => r.findings.filter((f) => f.severity === 'warn'))

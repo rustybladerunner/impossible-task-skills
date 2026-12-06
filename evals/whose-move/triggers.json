@@ -1,0 +1,33 @@
+{
+  "skill_name": "whose-move",
+  "note": "Negative cases are near-misses against intercept (the obstacle is ours and the question is which attack to choose) and queue-constraint (the full version, wanted for a deep pipeline bottleneck analysis) plus a plain how-do-i-do-this task with no blocker. whose-move decides whether an obstacle is yours to move at all, and writes a named block if it is not.",
+  "queries": [
+    {
+      "query": "the next step needs a licence key that only the account owner can buy. i keep finding adjacent things to do so i'm not stuck, is there a better way to handle this",
+      "should_trigger": true
+    },
+    {
+      "query": "another session has uncommitted edits in the same file i need to change, and the gpu is busy with someone else's render. can i just go ahead or should i stop",
+      "should_trigger": true
+    },
+    {
+      "query": "our nightly agent runner only uses about ten percent of its budget which looks thrifty, and the same top item gets picked every night without ever finishing. my plan is to add another scanner to feed it",
+      "should_trigger": true
+    },
+    {
+      "query": "i've tried to fix this crash twice by changing the allocator settings and it's still crashing. what should i try differently the third time",
+      "should_trigger": false,
+      "why": "Near-miss on intercept: the obstacle is ours and the open question is which attack to choose."
+    },
+    {
+      "query": "do a full analysis of where our content pipeline is the bottleneck, discovery, promotion or execution, with numbers for each stage and a written recommendation",
+      "should_trigger": false,
+      "why": "Near-miss on queue-constraint: the full pipeline bottleneck study rather than the quick ownership check that precedes choosing an attack."
+    },
+    {
+      "query": "add a retry with backoff to our http client and a unit test for it",
+      "should_trigger": false,
+      "why": "An ordinary task that is entirely ours; no obstacle needs an ownership decision."
+    }
+  ]
+}

@@ -1,0 +1,33 @@
+{
+  "skill_name": "intercept",
+  "note": "Negative cases are near-misses against whose-move (decide first whether the obstacle is yours at all) and one-hog (a performance complaint that gets measured, not a method-choice problem), plus read-the-gauge for a first attempt that has no measurement yet. intercept is for a problem that already survived the default approach and is about to get a third variant of it.",
+  "queries": [
+    {
+      "query": "i've tried fixing this memory leak twice now, both times by tweaking the cache eviction, and it's still there. my next idea is another tweak to eviction. is there a better way to pick what to try",
+      "should_trigger": true
+    },
+    {
+      "query": "i've got two plausible ways to track down this flaky deploy: pin everything and diff, or feed it known-bad input. i'm about to just try both at the same time and see which sticks",
+      "should_trigger": true
+    },
+    {
+      "query": "the ticket says to add a retry to the sync client's batch upload, but looking at the code there is no batch upload at all, it sends records one at a time. i keep starting different things and dropping them",
+      "should_trigger": true
+    },
+    {
+      "query": "we can't ship until legal signs off on the font licence and i keep trying to engineer around it. whose job is this actually, can i do anything useful meanwhile",
+      "should_trigger": false,
+      "why": "Near-miss on whose-move: the first question is whether the obstacle belongs to us, and here it plainly does not; no attack needs choosing yet."
+    },
+    {
+      "query": "the dashboard feels sluggish since last week's release but i have no numbers. where do i even start",
+      "should_trigger": false,
+      "why": "Near-miss on one-hog: a first-look performance complaint is solved by measuring, not by choosing between attack styles."
+    },
+    {
+      "query": "tests started failing after the dependency bump and this is my first look at it. can you just run them and tell me what is red",
+      "should_trigger": false,
+      "why": "First attempt with no failed fixes yet; the default approach is correct here."
+    }
+  ]
+}

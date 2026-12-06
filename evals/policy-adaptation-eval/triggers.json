@@ -1,0 +1,33 @@
+{
+  "skill_name": "policy-adaptation-eval",
+  "note": "Negative cases are near-misses against train-policy-adapter (the next step once the comparison says training is justified: building and packaging the adapter itself), baseline-first (recording a system's existing numbers before changing it) and an unrelated model-choice question. policy-adaptation-eval decides between a prompt checklist and a trained adapter, using a frozen test and cost per accepted outcome.",
+  "queries": [
+    {
+      "query": "our support team pastes the same two page refund checklist into every prompt. is it worth fine-tuning an open model to follow it instead, or should we just keep the checklist, how would we even decide",
+      "should_trigger": true
+    },
+    {
+      "query": "we want to compare cost per accepted answer between a long system prompt and a small lora on an open-weight model for our triage policy. how should i set up the test so it's fair",
+      "should_trigger": true
+    },
+    {
+      "query": "before we spend gpu time on an adapter i need a plan for the held-out set, the grader thresholds and the cases where the model should abstain, so we can say honestly if it beats a shortened prompt",
+      "should_trigger": true
+    },
+    {
+      "query": "i already decided to train. walk me through setting up the lora run: rank, target modules, tokenizer and chat template, then how to package and reload the adapter for serving",
+      "should_trigger": false,
+      "why": "Near-miss on train-policy-adapter: the decision is made and the ask is the training and packaging mechanics."
+    },
+    {
+      "query": "the model eval harness we inherited has never been run. i want to run the whole thing once and commit the numbers before i change anything",
+      "should_trigger": false,
+      "why": "Near-miss on baseline-first: capturing existing instrumentation output before a change, with no prompt-versus-adapter decision involved."
+    },
+    {
+      "query": "which open-weight model fits in 24 gigabytes of vram and is best for general coding chat",
+      "should_trigger": false,
+      "why": "A general model-selection question, not a decision about encoding a stable work policy."
+    }
+  ]
+}
