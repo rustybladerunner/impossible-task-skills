@@ -1,0 +1,33 @@
+{
+  "skill_name": "burn-the-questions",
+  "note": "Negative cases are near-misses against grill-yourself (the full version, which this lens would not load for a request to run the whole grilling method) and grill-me (which is the opposite move: batch decisions up for the operator). burn-the-questions is for answering your own questions by lookup, measurement or recorded default before anything goes to the operator.",
+  "queries": [
+    {
+      "query": "i just got handed a huge directive for migrating the billing service and the plan has holes everywhere. before i bother the product owner with a pile of questions, i want to answer everything i can from the repo and the old specs first",
+      "should_trigger": true
+    },
+    {
+      "query": "i'm about to send my manager seven questions about the rollout, but honestly i think four of them are in the readme or the decision log already. help me sort out which ones i really have to ask",
+      "should_trigger": true
+    },
+    {
+      "query": "the spec for this importer is underspecified. instead of stopping to ask about every gap, make the reversible calls yourself, write down what you defaulted, and only come back to me with the stuff that is really my decision",
+      "should_trigger": true
+    },
+    {
+      "query": "i want you to interrogate me about this product plan. ask me 15 or so sharp multiple choice questions on every decision that's blocking the roadmap, then write my answers into the decision record",
+      "should_trigger": false,
+      "why": "Near-miss on grill-me: the operator wants to be asked, in a batch. This skill is the reverse, answering the answerable ones before asking."
+    },
+    {
+      "query": "walk me through the full grilling method on my own design doc, step by step: build the whole tree of branches, resolve dependencies between decisions, and keep going until no open branch is left",
+      "should_trigger": false,
+      "why": "Near-miss on grill-yourself: a request for the complete, long-form questioning method on a design, rather than the short lens for triaging a plan's questions into lookup, default or ask."
+    },
+    {
+      "query": "which of these two queue libraries should we pick for the worker, one has better docs and the other has retries built in. i have no preference, just tell me what you'd go with and why",
+      "should_trigger": false,
+      "why": "A single technical choice with a direct answer, not a plan with an inventory of open questions."
+    }
+  ]
+}

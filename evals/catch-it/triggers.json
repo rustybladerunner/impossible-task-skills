@@ -1,0 +1,33 @@
+{
+  "skill_name": "catch-it",
+  "note": "Negative cases are near-misses against fix-once (the full version, wanted when the ask is the complete regression-check discipline for a defect class) and empty-hand (an operation that reports success while changing nothing, which is diagnosed before any check is written), plus match-the-reference for a visual bug that a code check cannot close. catch-it is the moment right after a reproduced bug: make it a check that fails first.",
+  "queries": [
+    {
+      "query": "ok i can finally reproduce the crash on demand, it happens when the cart has zero items and a coupon applied. i'm about to patch it but i want something that proves it stays fixed",
+      "should_trigger": true
+    },
+    {
+      "query": "this is the third time the date parser has broken on month boundaries. i was going to add a note to the contributing doc telling people to be careful, but that clearly doesn't work",
+      "should_trigger": true
+    },
+    {
+      "query": "found the off-by-one in the pagination code, the fix is a one-liner and it's ready to ship. nothing in the test suite would have caught it though, what should i do before merging",
+      "should_trigger": true
+    },
+    {
+      "query": "my export script exits 0 but the output file has the same timestamp and size as yesterday even though i changed the input. i can't tell if it's writing anything at all",
+      "should_trigger": false,
+      "why": "Near-miss on empty-hand: an operation that reports success while changing nothing needs the transport diagnosed first; there is no reproduced bug to pin yet."
+    },
+    {
+      "query": "the settings page header is two pixels off from the mockup after my css change and it looks wrong on the narrow layout. how do i know it matches the design now",
+      "should_trigger": false,
+      "why": "Near-miss on match-the-reference: a visual mismatch is closed by a fresh capture compared to a reference, not by a failing automated check."
+    },
+    {
+      "query": "give me the full process for making sure behavioural bug fixes in our team always come with a regression check, including what counts as strong enough evidence and when a typo fix needs no test",
+      "should_trigger": false,
+      "why": "Near-miss on fix-once: a request for the complete policy across fixes, not the in-the-moment step of converting one understood bug into a failing check."
+    }
+  ]
+}

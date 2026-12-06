@@ -382,6 +382,29 @@ export function checkEvalResults({ files, readResult, readTriggers, readme }) {
   return findings
 }
 
+const MIN_PER_SIDE = 3
+
+/**
+ * Every skill needs a trigger set with at least three should-load and three
+ * should-not-load queries. Pure: `readTriggers(skill)` returns parsed JSON or null.
+ */
+export function checkTriggerSets({ skills, readTriggers }) {
+  const findings = []
+  for (const skill of skills) {
+    const file = 'evals/' + skill + '/triggers.json'
+    const finding = (why) => findings.push({ file, rule: 'trigger-set-missing', severity: 'error', why, line: 0, match: '', text: '' })
+    const set = readTriggers(skill)
+    if (!set) { finding('Skill "' + skill + '" has no ' + file + '.'); continue }
+    const queries = Array.isArray(set.queries) ? set.queries : []
+    const yes = queries.filter((q) => q && q.should_trigger === true).length
+    const no = queries.filter((q) => q && q.should_trigger === false).length
+    if (yes < MIN_PER_SIDE || no < MIN_PER_SIDE) {
+      finding(file + ' needs at least ' + MIN_PER_SIDE + ' should-load and ' + MIN_PER_SIDE + ' should-not entries; it has ' + yes + ' and ' + no + '.')
+    }
+  }
+  return findings
+}
+
 /**
  * Every file this repo would ship: tracked AND untracked-but-not-ignored.
  *
@@ -788,6 +811,12 @@ function main() {
     dirExists: (src) => existsSync(join(ROOT, src.replace(/^\.\//, '') || '.')),
   })
   if (manifestFindings.length) report.push({ file: '.claude-plugin/', findings: manifestFindings })
+
+  const triggerFindings = checkTriggerSets({
+    skills: skillDirs.filter((d) => existsSync(join(SKILLS_DIR, d, 'SKILL.md'))),
+    readTriggers: (skill) => readJson('evals/' + skill + '/triggers.json'),
+  })
+  for (const f of triggerFindings) report.push({ file: f.file, findings: [f] })
 
   const resultsDir = join(ROOT, 'evals', 'results')
   if (existsSync(resultsDir)) {

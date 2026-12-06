@@ -1,0 +1,33 @@
+{
+  "skill_name": "many-eyes",
+  "note": "Negative cases are near-misses against intercept (choosing one way to attack a stuck problem, not reviewing a design from several angles), burn-the-questions (listing the open questions in a plan) and a plain single-pass code review of a diff. many-eyes is several independent rubric reviews of one design or plan, kept by quorum and checked against the code.",
+  "queries": [
+    {
+      "query": "i'm about to commit the team to this event-sourcing architecture after reading the design doc once. before we do, i want a skeptical review from several different angles, security, ops cost, reliability, not just one opinion",
+      "should_trigger": true
+    },
+    {
+      "query": "we're planning a big refactor of the auth module and i need an honest reason to cut scope that isn't just my taste. what would a sceptic say about the plan",
+      "should_trigger": true
+    },
+    {
+      "query": "review this migration plan from every angle please, but i don't want one voice pretending to be a panel. keep only the findings that more than one lens agrees on or that you can confirm in the code",
+      "should_trigger": true
+    },
+    {
+      "query": "the same flaky test fix has failed twice and i keep trying variants of it. help me pick a genuinely different line of attack for the third try",
+      "should_trigger": false,
+      "why": "Near-miss on intercept: choosing one attack on a stuck problem, not reviewing a finished design through several lenses."
+    },
+    {
+      "query": "here's my plan for the new onboarding flow. what are all the open questions i should settle, and which can i answer myself by looking at the repo",
+      "should_trigger": false,
+      "why": "Near-miss on burn-the-questions: inventorying and resolving a plan's questions, rather than reviewing the plan through independent rubrics."
+    },
+    {
+      "query": "can you look over this 40 line diff and tell me if there are any bugs before i merge it",
+      "should_trigger": false,
+      "why": "A single ordinary code review of a small diff does not need independent rubrics or a quorum."
+    }
+  ]
+}

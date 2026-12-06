@@ -1,0 +1,33 @@
+{
+  "skill_name": "red-gate",
+  "note": "Negative cases are near-misses against gate-triage (the full version, wanted for a long-form triage write-up), read-the-gauge (baseline an untested suite before changing it) and a request to build a pipeline from nothing. red-gate sorts each failure of an already-red check suite into instrument defect, not ours or real debt, then fixes at the source.",
+  "queries": [
+    {
+      "query": "the lint job has been red for about three weeks and the team just merges past it now. i want to get it back to green properly, not by turning rules off",
+      "should_trigger": true
+    },
+    {
+      "query": "one noisy rule flags hundreds of files and everybody treats the whole check as advisory. i'm tempted to add an ignore for the folder, what should i do instead",
+      "should_trigger": true
+    },
+    {
+      "query": "my hotfix is blocked by a failing check that was already broken before my change. can i just add it to the baseline so i can ship",
+      "should_trigger": true
+    },
+    {
+      "query": "set up a pipeline for this repo from scratch: install, run tests on every pull request, and cache dependencies",
+      "should_trigger": false,
+      "why": "Near-miss on ci-cd-pipelines: building a pipeline, with no red suite to triage."
+    },
+    {
+      "query": "i just took over a test suite nobody has run for ages. before touching anything i want a recorded snapshot of how it behaves today",
+      "should_trigger": false,
+      "why": "Near-miss on read-the-gauge: capturing a baseline of an unrun suite rather than triaging failures of a gate that is known to be red."
+    },
+    {
+      "query": "one e2e test fails about once in five runs and only on the build server. how do i find out why",
+      "should_trigger": false,
+      "why": "A single flaky test is a debugging problem, not a suite whose red has stopped meaning anything."
+    }
+  ]
+}

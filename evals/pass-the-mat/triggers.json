@@ -1,0 +1,33 @@
+{
+  "skill_name": "pass-the-mat",
+  "note": "Negative cases are near-misses against land-yours (committing your own paths, not writing a handoff), shared-mat (several writers in one repository) and a plain request to summarise a document. pass-the-mat is leaving work so the next session can act without the transcript, including what did not run.",
+  "queries": [
+    {
+      "query": "i'm stopping for the night and a colleague picks this up tomorrow with none of this chat. two of the checks never ran because the vpn dropped. what should i leave behind for them",
+      "should_trigger": true
+    },
+    {
+      "query": "i found out today that the staging database ignores the timezone setting, and that cost me half a day. i don't want the next person to rediscover it, where do i record that",
+      "should_trigger": true
+    },
+    {
+      "query": "write up where this migration stands for whoever takes it next: what changed, what i verified versus assumed, what is still open, and the single next step",
+      "should_trigger": true
+    },
+    {
+      "query": "my working tree has changes from two other people. i want to commit only the two files i touched, nothing else",
+      "should_trigger": false,
+      "why": "Near-miss on land-yours: staging and committing only your own paths, not leaving notes for a successor."
+    },
+    {
+      "query": "somebody force pushed over the shared branch and wiped my morning's commits. how do i make sure that cannot happen to us again",
+      "should_trigger": false,
+      "why": "Near-miss on shared-mat: protecting a repository several people write to, not recording state for the next session."
+    },
+    {
+      "query": "summarise this 12 page vendor contract for me in a paragraph, i just need the headline terms",
+      "should_trigger": false,
+      "why": "A summary for the reader in front of you, not a handoff for a later session."
+    }
+  ]
+}

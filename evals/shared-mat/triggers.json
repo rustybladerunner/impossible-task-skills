@@ -1,0 +1,33 @@
+{
+  "skill_name": "shared-mat",
+  "note": "Negative cases are near-misses against land-yours (just committing your own paths in a busy tree, where the protocol question is narrower), pass-the-mat (a handoff note) and a single-writer git question such as undoing your own last commit. shared-mat covers a repository several people or sessions write at once: vanished commits, swept-in staging, history rewrites, a binary open in two editors, deleting paths another session may hold.",
+  "queries": [
+    {
+      "query": "my teammate rebased the shared branch this morning and the commit i made yesterday has vanished from the log. i don't know whether it's lost",
+      "should_trigger": true
+    },
+    {
+      "query": "two of us have the same large scene file open in the editor and whoever saves last overwrites the other. what's a sane way to work on it at once",
+      "should_trigger": true
+    },
+    {
+      "query": "i want to clean up the stray files in our shared working folder with a reset and a clean, but i'm not sure other people aren't using some of them right now",
+      "should_trigger": true
+    },
+    {
+      "query": "i changed three files in a busy tree and want to commit only those three with a clear message",
+      "should_trigger": false,
+      "why": "Near-miss on land-yours: scoped commit of your own paths; no lost work or concurrent-editing hazard is in play."
+    },
+    {
+      "query": "i'm leaving for two weeks, what notes do i leave so whoever covers this can keep going",
+      "should_trigger": false,
+      "why": "Near-miss on pass-the-mat: a handoff for the next session, not coordinating simultaneous writers."
+    },
+    {
+      "query": "i committed to my own private branch by mistake and want to undo that last commit but keep the changes in my working folder",
+      "should_trigger": false,
+      "why": "A single-writer git question; nobody else touches that branch."
+    }
+  ]
+}

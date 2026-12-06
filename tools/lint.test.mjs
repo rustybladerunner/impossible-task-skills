@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
-import { scanText, checkFrontmatter, parseFrontmatter, checkManifests, checkEvalResults } from './lint.mjs'
+import { scanText, checkFrontmatter, parseFrontmatter, checkManifests, checkEvalResults, checkTriggerSets } from './lint.mjs'
 
 const LINT = join(dirname(fileURLToPath(import.meta.url)), 'lint.mjs')
 const DESC = 'Use when a build keeps failing and you need a method for narrowing the cause.'
@@ -66,7 +66,13 @@ test('checkManifests: good passes, reserved name and traversal fail', () => {
 
 // End to end: the real CLI against throwaway repos. lint.mjs derives its root
 // from its own location, so it is copied next to the fixture skills.
-function runLint(skills) {
+const fullTriggerSet = (name) => ({
+  skill_name: name,
+  note: 'fixture',
+  queries: [true, true, true, false, false, false].map((should_trigger, i) => ({ query: 'q' + i, should_trigger })),
+})
+
+function runLint(skills, { skipTriggers = false } = {}) {
   const dir = mkdtempSync(join(tmpdir(), 'skills-lint-e2e-'))
   try {
     // lint.mjs fails closed when it cannot list the repo's files, so the
@@ -82,6 +88,10 @@ function runLint(skills) {
     for (const [name, content] of Object.entries(skills)) {
       mkdirSync(join(dir, 'skills', name), { recursive: true })
       writeFileSync(join(dir, 'skills', name, 'SKILL.md'), content)
+      if (!skipTriggers) {
+        mkdirSync(join(dir, 'evals', name), { recursive: true })
+        writeFileSync(join(dir, 'evals', name, 'triggers.json'), JSON.stringify(fullTriggerSet(name)))
+      }
     }
     return spawnSync(process.execPath, [join(dir, 'tools', 'lint.mjs')], { cwd: dir, encoding: 'utf8' })
   } finally {
@@ -118,6 +128,30 @@ test('CLI exits 1 when the name does not match its directory', () => {
   const r = runLint({ 'dir-name': skillMd('other-name', 'Fine body.') })
   assert.equal(r.status, 1, r.stdout + r.stderr)
   assert.match(r.stdout, /frontmatter-name-mismatch/)
+})
+
+test('CLI exits 1 when a skill has no trigger set', () => {
+  const r = runLint({ 'no-triggers': skillMd('no-triggers', 'Fine body.') }, { skipTriggers: true })
+  assert.equal(r.status, 1, r.stdout + r.stderr)
+  assert.match(r.stdout, /trigger-set-missing/)
+})
+
+test('checkTriggerSets requires a file with 3 should-load and 3 should-not entries', () => {
+  const sets = (yes, no) => ({
+    queries: [...Array(yes).fill(true), ...Array(no).fill(false)].map((should_trigger, i) => ({ query: 'q' + i, should_trigger })),
+  })
+  const run = (set) => checkTriggerSets({ skills: ['s'], readTriggers: () => set })
+  assert.deepEqual(run(sets(3, 3)), [])
+  assert.deepEqual(run(sets(5, 4)), [])
+  const missing = run(null)
+  assert.equal(missing.length, 1)
+  assert.equal(missing[0].rule, 'trigger-set-missing')
+  assert.equal(missing[0].severity, 'error')
+  assert.equal(missing[0].file, 'evals/s/triggers.json')
+  assert.equal(run(sets(2, 3)).length, 1)
+  assert.equal(run(sets(3, 2)).length, 1)
+  assert.equal(run({}).length, 1)
+  assert.equal(run({ queries: 'nope' }).length, 1)
 })
 
 const triggerSet = (...queries) => ({ queries: queries.map((query) => ({ query, should_trigger: true })) })
