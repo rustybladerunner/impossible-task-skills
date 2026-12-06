@@ -10,7 +10,7 @@ import { tmpdir } from 'node:os'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
-import { scanText, checkFrontmatter, parseFrontmatter, checkManifests, checkEvalResults, checkTriggerSets } from './lint.mjs'
+import { scanText, checkFrontmatter, parseFrontmatter, checkManifests, checkEvalResults, checkTriggerSets, checkEditionPairs, longestSharedRun, editionOf } from './lint.mjs'
 
 const LINT = join(dirname(fileURLToPath(import.meta.url)), 'lint.mjs')
 const DESC = 'Use when a build keeps failing and you need a method for narrowing the cause.'
@@ -176,4 +176,56 @@ test('checkEvalResults requires dated result names and per-query records', () =>
   assert.match(resultCheck(['s-reps3.json'], resultFor('a'), triggerSet('a'), '')[0], /YYYY-MM-DD/)
   assert.match(resultCheck(['2026-10-07-s-reps3.json'], {}, triggerSet('a'), '')[0], /per-query/)
   assert.match(resultCheck(['2026-10-07-s-reps3.json'], resultFor('a'), null, '')[0], /triggers\.json/)
+})
+
+// Edition pairs. A lens edition must name its core and keep its own trigger.
+const TICK = String.fromCharCode(96)
+const CORE_DESC = 'Stop a job that reports success and writes nothing. Use when a script ran without error and the file that it should have written is unchanged.'
+const lensBody = (core) => '# Lens\n\nLens edition of ' + TICK + core + TICK + '. It is the full version.\n'
+const pairRules = (lensDescription, { core = 'full-skill', coreText = '# Full\n' } = {}) => checkEditionPairs({
+  skills: [
+    { name: 'full-skill', description: CORE_DESC, text: coreText },
+    { name: 'short-skill', description: lensDescription, text: lensBody(core) },
+  ],
+}).map((f) => f.rule)
+
+test('editionOf reads the pairing line and ignores other prose', () => {
+  assert.equal(editionOf(lensBody('full-skill')), 'full-skill')
+  assert.equal(editionOf('# Full\n\nThis text talks about a lens edition of nothing.\n'), null)
+})
+
+test('longestSharedRun ignores case and punctuation', () => {
+  assert.deepEqual(longestSharedRun('Use when a script "ran fine"; stop.', 'use when a script ran fine, then go'), ['use', 'when', 'a', 'script', 'ran', 'fine'])
+  assert.deepEqual(longestSharedRun('alpha beta', 'gamma delta'), [])
+})
+
+test('checkEditionPairs passes a lens that names its core and has its own trigger', () => {
+  const good = 'Short card for ' + TICK + 'full-skill' + TICK + '. Compare the bytes one time. Use for a quick check of a single write.'
+  assert.deepEqual(pairRules(good), [])
+})
+
+test('checkEditionPairs fails a lens that does not name its core', () => {
+  assert.deepEqual(pairRules('Compare the bytes one time. Use for a quick check of a single write.'), ['edition-names-core'])
+  assert.deepEqual(pairRules('Short card for full-skill-two. Compare the bytes one time, quickly.'), ['edition-names-core'])
+})
+
+test('checkEditionPairs fails a lens that repeats a trigger clause of its core', () => {
+  const copied = 'Short card for ' + TICK + 'full-skill' + TICK + '. Use when a script ran without error and the file that it should have written is unchanged.'
+  assert.deepEqual(pairRules(copied), ['edition-shared-trigger'])
+})
+
+test('checkEditionPairs fails a lens whose core is absent or is another lens', () => {
+  assert.deepEqual(pairRules('Short card for ' + TICK + 'gone-skill' + TICK + '.', { core: 'gone-skill' }), ['edition-core-missing'])
+  assert.deepEqual(pairRules('Short card for ' + TICK + 'full-skill' + TICK + '.', { coreText: lensBody('short-skill') }), ['edition-core-missing', 'edition-core-missing'])
+})
+
+test('CLI exits 1 when a lens description copies its core', () => {
+  const md = (name, description, body) => '---\nname: ' + name + '\ndescription: ' + description + '\n---\n' + body
+  const r = runLint({
+    'full-skill': md('full-skill', CORE_DESC, '# Full\n\nBody.\n'),
+    'short-skill': md('short-skill', CORE_DESC, lensBody('full-skill')),
+  })
+  assert.equal(r.status, 1, r.stdout + r.stderr)
+  assert.match(r.stdout, /edition-names-core/)
+  assert.match(r.stdout, /edition-shared-trigger/)
 })
