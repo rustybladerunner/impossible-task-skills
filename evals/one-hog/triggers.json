@@ -1,0 +1,33 @@
+{
+  "skill_name": "one-hog",
+  "note": "Negative cases are near-misses against read-the-gauge (an implausible or unrecorded reading to baseline, not a real slowness to cut), empty-hand (a script that succeeds but does nothing, not a slow one) and intercept (a fix that failed twice, where method choice matters more than the profile). one-hog is for a real performance complaint: measure, fix the dominant cost, measure again.",
+  "queries": [
+    {
+      "query": "the map view got really laggy after the last update and the fans spin up whenever the tab is open. i was going to rewrite the render loop but i haven't actually timed anything",
+      "should_trigger": true
+    },
+    {
+      "query": "the report page takes forever to load now. someone said it's the database but nobody has measured, and i'd rather not optimise by guessing",
+      "should_trigger": true
+    },
+    {
+      "query": "our server's cpu sits at 90 percent doing basically nothing. there's a poller somewhere that i suspect runs far more often than it should, how do i confirm it and fix it",
+      "should_trigger": true
+    },
+    {
+      "query": "the benchmark output says the build takes minus four seconds and 900 percent cpu. those numbers can't be right, so i want to understand what the tool is reporting before i trust any of it",
+      "should_trigger": false,
+      "why": "Near-miss on read-the-gauge: an absurd reading means the gauge is the problem, which is settled before any optimisation."
+    },
+    {
+      "query": "my sync script finishes instantly and prints done, but the remote folder is still empty",
+      "should_trigger": false,
+      "why": "Near-miss on empty-hand: the operation is fast because it did nothing, not because it is slow."
+    },
+    {
+      "query": "i've tried speeding up this query three different ways and each time it got no faster. what other way of attacking it is there, i'm out of ideas",
+      "should_trigger": false,
+      "why": "Near-miss on intercept: repeated failed fixes call for choosing a different class of attack, not another measurement-and-fix pass."
+    }
+  ]
+}

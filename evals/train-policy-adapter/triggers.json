@@ -1,0 +1,33 @@
+{
+  "skill_name": "train-policy-adapter",
+  "note": "Negative cases are near-misses against policy-adaptation-eval (the earlier decision: should we train at all, versus keep a prompt checklist) and generic fine-tuning or serving questions that name no narrow work policy. train-policy-adapter is the build step: low-rank adapter on a frozen open-weight base, with data format, training, reload and qualification.",
+  "queries": [
+    {
+      "query": "the shortened checklist prompt still misses our escalation policy about a fifth of the time and we have a few thousand approved examples. set up a lora run on the open model and make sure the adapter reloads and still passes the held-out set",
+      "should_trigger": true
+    },
+    {
+      "query": "how should i format the training examples for an adapter that learns our refund policy without the rulebook in the prompt, including cases where the policy shouldn't fire",
+      "should_trigger": true
+    },
+    {
+      "query": "i trained a low-rank adapter on a base checkpoint last night, how do i verify the loss masks only the assistant tokens and that the saved adapter loads cleanly against the same tokenizer",
+      "should_trigger": true
+    },
+    {
+      "query": "is it even worth training an adapter for our triage rules, or would a shorter prompt do the same job for less money? how would we find out",
+      "should_trigger": false,
+      "why": "Near-miss on policy-adaptation-eval: deciding whether training is justified at all, before any adapter is built."
+    },
+    {
+      "query": "explain what lora is and how it differs from full fine tuning, i'm new to this",
+      "should_trigger": false,
+      "why": "A conceptual explanation; there is no policy and no run to set up."
+    },
+    {
+      "query": "i want to serve a quantised open model behind an http endpoint with batching. which server should i use",
+      "should_trigger": false,
+      "why": "Serving infrastructure for an existing model, not training an adapter for a work policy."
+    }
+  ]
+}

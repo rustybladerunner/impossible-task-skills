@@ -1,0 +1,33 @@
+{
+  "skill_name": "refuse-the-strike",
+  "note": "Negative cases are near-misses against api-integration (you have already decided to use a third-party service and need to wire it up safely), stack-upgrade (bumping dependencies you already use) and a plain how-does-it-work question about a new tool. refuse-the-strike is the adopt, watch or skip filter for a new tool, model, framework or viral thread, with the verdict recorded.",
+  "queries": [
+    {
+      "query": "someone forwarded a thread about a new agent framework, lots of 'ship it this weekend' and salary numbers. my cto wants to know if we should adopt it. i'd rather not install it just to find out",
+      "should_trigger": true
+    },
+    {
+      "query": "this new orchestration library would replace our own retries, tracing and auth layer. how do i decide if it is worth swapping in, and how do i record the decision so we don't argue about it again in three months",
+      "should_trigger": true
+    },
+    {
+      "query": "i found a promising repo but it shows no licence in the metadata, and my instinct is to write it off. is that the right call before we evaluate it properly",
+      "should_trigger": true
+    },
+    {
+      "query": "we already picked this payments provider. write the client with token refresh, retries that don't storm and verification of incoming webhooks",
+      "should_trigger": false,
+      "why": "Near-miss on api-integration: the adoption decision is made and the task is wiring it in safely."
+    },
+    {
+      "query": "bump our frontend dependencies to the latest minor versions and stop if anything needs a major upgrade",
+      "should_trigger": false,
+      "why": "Near-miss on stack-upgrade: updating tools already in use, not judging whether to adopt a new one."
+    },
+    {
+      "query": "explain how the new rust async runtime schedules tasks, i just want to understand it",
+      "should_trigger": false,
+      "why": "A learning question about how something works; no adoption decision is being made."
+    }
+  ]
+}
