@@ -4,3 +4,6 @@ Thumbs.db
 
 # Private codename list for the lint. Never commit it.
 tools/denylist.local.txt
+
+# Local taste references (real outside names). Never commit; see taste.example/README.md.
+taste/

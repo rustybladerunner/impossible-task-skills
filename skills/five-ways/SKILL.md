@@ -1,9 +1,9 @@
 ---
 name: five-ways
-description: Choose an approach deliberately before you attack a stuck problem. Use the Five Ways of Attack as the taxonomy (SAA/HIA/PIA/ABC/ABD). Use when a fix failed two times and the third attempt is another variant of the same edit. Use when attempts are started, dropped, and teach you nothing. Use when hours go into an obstacle that nobody here can clear, such as a licence, an operator decision, or busy hardware. That obstacle needed the label "blocked" at the start. Use when the task as written rests on a premise that the code contradicts. Use when two plausible attacks exist and nothing decides between them.
+description: Choose an approach deliberately before you attack a stuck problem. Use a classic martial-arts taxonomy of five ways to attack (SAA/HIA/PIA/ABC/ABD). Use when a fix failed two times and the third attempt is another variant of the same edit. Use when attempts are started, dropped, and teach you nothing. Use when hours go into an obstacle that nobody here can clear, such as a licence, an operator decision, or busy hardware. That obstacle needed the label "blocked" at the start. Use when the task as written rests on a premise that the code contradicts. Use when two plausible attacks exist and nothing decides between them.
 ---
 
-Adapted from Bruce Lee's Five Ways of Attack.
+Adapted from a classic martial-arts framework of five ways to attack.
 
 A default approach exists, whether you choose it or not: edit the code, run it, and look.
 That default is *one* of five approaches. For a problem that already survived the default,
